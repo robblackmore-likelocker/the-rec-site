@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get The Rec</title>
+  <meta name="description" content="The Rec: the Sunday league game where your mates are the players. Free on iPhone.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="The Rec: Sunday League">
+  <meta property="og:description" content="The Sunday league game where your mates are the players. Free on iPhone.">
+  <meta property="og:image" content="https://the-rec-game.com/img/wordmark.jpg">
+  <meta property="og:url" content="https://the-rec-game.com/get">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.jpg">
+  <script>
+    // Every link the game shares comes here (30 Nov 2026): an iPhone or iPad goes straight to the App Store, anyone
+    // else sees where The Rec is at. `c` says where the link was shared from; with Apple's provider token (PT) it's
+    // passed on as an App Store campaign, so App Store Connect can count downloads by where they came from.
+    var PT = '';
+    var c = ((location.search.match(/[?&]c=([a-z0-9-]{1,30})/i) || [])[1] || 'link').toLowerCase();
+    var STORE = 'https://apps.apple.com/app/id6825304222' + (PT ? '?pt=' + PT + '&ct=' + c + '&mt=8' : '');
+    var ua = navigator.userAgent;
+    // An iPad says it's a Mac, so a touch screen on "MacIntel" counts too; Android first, so nothing else is mistaken for one.
+    var android = /Android/i.test(ua);
+    var apple = !android && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+    if (apple) location.replace(STORE);
+  </script>
+  <style>
+    :root { --deep: #0e1611; --card: #16211a; --gold: #f0b43a; --ink: #fbfaf6; --muted: rgba(251,250,246,.74); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--deep); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 32px 18px 48px; text-align: center; }
+    .wordmark { width: min(420px, 92%); height: auto; display: block; margin: 0 auto; }
+    .lede { font-size: 22px; font-weight: 800; margin: 18px auto 6px; }
+    .sub { color: var(--muted); margin: 6px auto 0; }
+    .btn { display: inline-block; margin: 20px 0 4px; padding: 14px 28px; border-radius: 14px; background: var(--gold); color: #17130a; font-weight: 800; text-decoration: none; font-size: 17px; }
+    .card { background: var(--card); border: 1px solid rgba(240,180,58,.25); border-radius: 18px; padding: 16px 18px; margin-top: 22px; }
+    .qr img { width: 180px; height: 180px; border-radius: 12px; display: block; margin: 10px auto 0; }
+    .android, .desk { display: none; }
+    a.more { color: var(--ink); display: inline-block; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="wordmark" src="img/wordmark.png" width="900" height="450" alt="The Rec">
+    <p class="lede">The Sunday league game where your mates are the players.</p>
+    <p class="sub">Take a club from a council pitch to the top, with your mates in the team. Season 1 is free, with no adverts.</p>
+    <p><a class="btn" id="store" href="https://apps.apple.com/app/id6825304222">Download on the App Store</a></p>
+    <div class="card android" id="android">
+      <strong>On Android?</strong>
+      <p class="sub">The Rec is on iPhone and iPad for now. Android is on its way.</p>
+    </div>
+    <div class="card desk qr" id="desk">
+      <strong>Get it on your iPhone</strong>
+      <img src="img/qr-get.png" width="180" height="180" alt="QR code that opens The Rec on the App Store">
+      <p class="sub">Point your iPhone's camera at this.</p>
+    </div>
+    <a class="more" href="/">More about The Rec</a>
+  </main>
+  <script>
+    document.getElementById('store').href = STORE;
+    if (android) document.getElementById('android').style.display = 'block';
+    else if (!apple) document.getElementById('desk').style.display = 'block';
+  </script>
+</body>
+</html>
