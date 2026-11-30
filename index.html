@@ -65,6 +65,8 @@
     button.btn { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
     .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--gold); }
     .btn.wa { background: #25d366; color: #0b2414; }
+    .share .review { margin-top: 16px; font-size: 15.5px; }
+    .share .review a { color: var(--gold); font-weight: 700; }
     .qr { margin: 22px auto 0; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
     .qr img { width: 200px; height: 200px; border-radius: 12px; display: block; }
     .qr figcaption { color: var(--muted); font-size: 14.5px; max-width: 280px; }
@@ -174,6 +176,7 @@
         <button class="btn ghost" id="share-native" type="button" hidden>Share</button>
         <button class="btn ghost" id="share-copy" type="button">Copy the link</button>
       </div>
+      <p class="sub review">Already playing? <a href="https://apps.apple.com/app/id6825304222?action=write-review">Leave a review on the App Store</a>. It's the best way to help other people find the game.</p>
       <figure class="qr">
         <img src="img/qr-get.png" width="200" height="200" alt="QR code that opens The Rec on the App Store">
         <figcaption>Point a phone's camera at this to get The Rec.</figcaption>
