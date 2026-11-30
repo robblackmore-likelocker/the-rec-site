@@ -16,9 +16,9 @@
     // Every link the game shares comes here (30 Nov 2026): an iPhone or iPad goes straight to the App Store, anyone
     // else sees where The Rec is at. `c` says where the link was shared from; with Apple's provider token (PT) it's
     // passed on as an App Store campaign, so App Store Connect can count downloads by where they came from.
-    var PT = '';
+    var PT = '129419246';
     var c = ((location.search.match(/[?&]c=([a-z0-9-]{1,30})/i) || [])[1] || 'link').toLowerCase();
-    var STORE = 'https://apps.apple.com/app/id6825304222' + (PT ? '?pt=' + PT + '&ct=' + c + '&mt=8' : '');
+    var STORE = PT ? 'https://apps.apple.com/app/apple-store/id6825304222?pt=' + PT + '&ct=' + c + '&mt=8' : 'https://apps.apple.com/app/id6825304222';
     var ua = navigator.userAgent;
     // An iPad says it's a Mac, so a touch screen on "MacIntel" counts too; Android first, so nothing else is mistaken for one.
     var android = /Android/i.test(ua);
